@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык — интерактивный урок, 2 класс</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#FFF7E6;color:#333;min-height:100vh}
+.screen{display:none;max-width:760px;margin:0 auto;padding:16px}
+.screen.active{display:block}
+h1{color:#FF7B54;text-align:center;margin:14px 0}
+h2{color:#FFB26B;margin:10px 0 6px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.big{font-size:34px;text-align:center;font-weight:bold}
+.word{font-size:22px;text-align:center;margin:4px 0}
+.trans{color:#888;font-size:16px;text-align:center}
+.btn{display:block;width:100%;padding:14px;margin:8px 0;border:none;border-radius:14px;background:#FFB26B;color:#fff;font-size:18px;cursor:pointer;font-weight:bold}
+.btn:active{transform:scale(.98)}
+.opt{display:block;width:100%;padding:12px;margin:6px 0;border:2px solid #FFD8A8;border-radius:12px;background:#fff;font-size:18px;cursor:pointer}
+.opt:hover{background:#FFF1DE}
+.opt.right{background:#C8F7C5;border-color:#7BC96F}
+.opt.wrong{background:#FFD1D1;border-color:#FF7B7B}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{text-align:center;font-size:20px;font-weight:bold;color:#FF7B54}
+.emoji{font-size:52px;text-align:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+td{padding:8px;border-bottom:1px solid #FFD8A8;font-size:18px}
+td:last-child{text-align:center}
+.info{background:#E8F4FF;border-left:4px solid #6BB8FF;padding:10px;border-radius:8px;font-size:15px;margin:10px 0}
+.pulse{animation:pu 1s infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН 1: ТИТУЛ -->
+<div class="screen active" id="s0">
+  <div class="card">
+    <div class="emoji">🌞</div>
+    <h1>Английский язык<br>2 класс</h1>
+    <div class="word trans">Урок на 20 минут • Hello, Colours, Numbers</div>
+    <p style="text-align:center;margin:12px 0">Сегодня мы: научимся здороваться, выучим 5 цветов и посчитаем до 5 по-английски! 🎈</p>
+    <button class="btn pulse" onclick="go(1)">Начать урок ▶</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 2: ПЛАН -->
+<div class="screen" id="s1">
+  <div class="card">
+    <h1>📋 План урока</h1>
+    <table>
+      <tr><td>1. Приветствие</td><td>5 мин</td></tr>
+      <tr><td>2. Цвета</td><td>6 мин</td></tr>
+      <tr><td>3. Счёт до 5</td><td>5 мин</td></tr>
+      <tr><td>4. Игры</td><td>4 мин</td></tr>
+    </table>
+    <div class="info">💡 Правило урока: повторяй слова вслух! Говорить по-английски — это не страшно, это весело.</div>
+    <button class="btn" onclick="go(2)">Дальше ▶</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 3: ПРИВЕТСТВИЕ -->
+<div class="screen" id="s2">
+  <div class="card">
+    <h1>👋 Приветствие</h1>
+    <div class="big">Hello!</div>
+    <div class="trans">привет</div>
+    <div class="big">Hi!</div>
+    <div class="trans">привет (по-дружески)</div>
+    <div class="big">Good morning!</div>
+    <div class="trans">доброе утро!</div>
+    <div class="big">My name is ...</div>
+    <div class="trans">моё имя ...</div>
+    <div class="big">Goodbye!</div>
+    <div class="trans">до свидания!</div>
+    <div class="info">🗣 Проговори каждое слово 2 раза вслух. Теперь поздоровайся с соседом по парте: «Hello! My name is ...»</div>
+    <button class="btn" onclick="go(3)">Дальше ▶</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 4: ЦВЕТА -->
+<div class="screen" id="s3">
+  <div class="card">
+    <h1>🎨 Цвета</h1>
+    <table>
+      <tr><td>red</td><td>🔴</td></tr>
+      <tr><td>blue</td><td>🔵</td></tr>
+      <tr><td>green</td><td>🟢</td></tr>
+      <tr><td>yellow</td><td>🟡</td></tr>
+      <tr><td>orange</td><td>🟠</td></tr>
+    </table>
+    <div class="info">🗣 Повтори вслух: red, blue, green, yellow, orange. А теперь найди эти цвета вокруг себя: что у тебя красного цвета?</div>
+    <button class="btn" onclick="go(4)">Играть в игру «Цвета» 🎮</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 5: ИГРА ЦВЕТА -->
+<div class="screen" id="s4">
+  <div class="card">
+    <h1>🎮 Игра: найди перевод</h1>
+    <div class="emoji" id="colEmoji">🔴</div>
+    <div class="score">Какое это слово? Вопрос <span id="colN">1</span> из 5</div>
+    <div id="colOpts"></div>
+    <button class="btn" id="colNext" style="display:none" onclick="colNext()">Дальше ▶</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 6: СЧЁТ -->
+<div class="screen" id="s5">
+  <div class="card">
+    <h1>🔢 Считаем до 5</h1>
+    <div class="big">one • two • three • four • five</div>
+    <div class="trans">1 • 2 • 3 • 4 • 5</div>
+    <div class="emoji">1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣</div>
+    <div class="info">🗣 Посчитай вслух два раза: one, two, three, four, five! Потом посчитай пальцы на руке — по-английски, конечно.</div>
+    <button class="btn" onclick="go(6)">Играть в игру «Счёт» 🎮</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 7: ИГРА СЧЁТ -->
+<div class="screen" id="s6">
+  <div class="card">
+    <h1>🎮 Игра: посчитай!</h1>
+    <div class="emoji" id="numEmoji">🍎</div>
+    <div class="score">Сколько предметов? Вопрос <span id="numN">1</span> из 5</div>
+    <div id="numOpts"></div>
+    <button class="btn" id="numNext" style="display:none" onclick="numNext()">Дальше ▶</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 8: ИТОГИ -->
+<div class="screen" id="s7">
+  <div class="card">
+    <h1>🏆 Урок пройден!</h1>
+    <div class="emoji" id="medal">🥇</div>
+    <div class="score">Всего баллов: <span id="total">0</span> из 10</div>
+    <div class="info">
+      📌 Что мы выучили:<br>
+      • Приветствия: Hello! Hi! Good morning!<br>
+      • Цвета: red, blue, green, yellow, orange<br>
+      • Счёт: one, two, three, four, five
+    </div>
+    <div class="info">
+      📚 Домашнее задание:<br>
+      • Поздоровайся дома по-английски: «Hello! My name is ...»<br>
+      • Найди дома 3 предмета разных цветов и назови их по-английски
+    </div>
+    <button class="btn" onclick="location.reload()">Пройти ещё раз 🔁</button>
+  </div>
+</div>
+
+<script>
+let screen=0;
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');screen=n;window.scrollTo(0,0);}
+
+// ---- игра цвета ----
+const colors=[['🔴','red'],['🔵','blue'],['🟢','green'],['🟡','yellow'],['🟠','orange']];
+let ci=0,cs=0;
+function colStart(){
+  ci=0;cs=0;
+  const [e,ans]=colors[ci];
+  document.getElementById('colEmoji').textContent=e;
+  document.getElementById('colN').textContent=1;
+  const wrong=colors.filter(c=>c[1]!==ans).sort(()=>Math.random()-.5).slice(0,2).map(c=>c[1]);
+  const opts=[ans,...wrong].sort(()=>Math.random()-.5);
+  const box=document.getElementById('colOpts');box.innerHTML='';
+  document.getElementById('colNext').style.display='none';
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{
+      if(b.textContent===ans){b.classList.add('right');cs++;}else{b.classList.add('wrong');}
+      document.querySelectorAll('#colOpts .opt').forEach(x=>{x.onclick=null;if(x.textContent===ans)x.classList.add('right');});
+      document.getElementById('colNext').style.display='block';
+    };
+    box.appendChild(b);
+  });
+}
+function colNext(){
+  ci++;
+  if(ci<5){const [e,ans]=colors[ci];document.getElementById('colEmoji').textContent=e;document.getElementById('colN').textContent=ci+1;
+    const wrong=colors.filter(c=>c[1]!==ans).sort(()=>Math.random()-.5).slice(0,2).map(c=>c[1]);
+    const opts=[ans,...wrong].sort(()=>Math.random()-.5);
+    const box=document.getElementById('colOpts');box.innerHTML='';
+    document.getElementById('colNext').style.display='none';
+    opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+      b.onclick=()=>{if(b.textContent===ans){b.classList.add('right');cs++;}else{b.classList.add('wrong');}
+        document.querySelectorAll('#colOpts .opt').forEach(x=>{x.onclick=null;if(x.textContent===ans)x.classList.add('right');});
+        document.getElementById('colNext').style.display='block';};
+      box.appendChild(b);});
+  }else{colorScore=cs;go(5);numStart();}
+}
+
+// ---- игра счёт ----
+const fruits=['🍎','🍌','🍇','🍓','🥕','🍒','🍊'];
+let ni=0,ns=0,colorScore=0;
+function numStart(){ni=0;ns=0;numQ();}
+function numQ(){
+  const n=1+Math.floor(Math.random()*5);
+  const e=fruits[ni%fruits.length];
+  const ans=['one','two','three','four','five'][n-1];
+  document.getElementById('numEmoji').textContent=e.repeat(n);
+  document.getElementById('numN').textContent=ni+1;
+  const wrong=[1,2,3,4,5].filter(x=>x!==n).sort(()=>Math.random()-.5).slice(0,2).map(x=>['one','two','three','four','five'][x-1]);
+  const opts=[ans,...wrong].sort(()=>Math.random()-.5);
+  const box=document.getElementById('numOpts');box.innerHTML='';
+  document.getElementById('numNext').style.display='none';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{if(b.textContent===ans){b.classList.add('right');ns++;}else{b.classList.add('wrong');}
+      document.querySelectorAll('#numOpts .opt').forEach(x=>{x.onclick=null;if(x.textContent===ans)x.classList.add('right');});
+      document.getElementById('numNext').style.display='block';};
+    box.appendChild(b);});
+}
+function numNext(){
+  ni++;
+  if(ni<5){numQ();}
+  else{
+    const t=colorScore+ns;
+    document.getElementById('total').textContent=t;
+    document.getElementById('medal').textContent=t>=9?'🥇':t>=6?'🥈':'🥉';
+    go(7);
+  }
+}
+colStart();
+</script>
+</body>
+</html>
