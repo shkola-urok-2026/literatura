@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский: животные — 3 класс</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  body { background:linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; }
+  .screen { display:none; max-width:760px; margin:0 auto; padding:24px 16px 40px; }
+  .screen.active { display:block; animation:fade .4s; }
+  @keyframes fade { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+  .card { background:#fff; border-radius:20px; padding:28px 24px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  h1 { color:#fff; text-align:center; margin:30px 0 8px; font-size:2em; text-shadow:0 2px 6px rgba(0,0,0,.3); }
+  .sub { color:#e6e0ff; text-align:center; margin-bottom:26px; font-size:1.1em; }
+  h2 { color:#4b3f9e; margin-bottom:14px; }
+  .btn { display:inline-block; border:none; border-radius:14px; padding:14px 30px; font-size:1.15em; cursor:pointer; color:#fff; background:linear-gradient(135deg,#ff7e5f,#feb47b); box-shadow:0 4px 12px rgba(0,0,0,.2); transition:transform .15s; }
+  .btn:hover { transform:scale(1.05); }
+  .btn.blue { background:linear-gradient(135deg,#36d1dc,#5b86e5); }
+  .center { text-align:center; }
+  .plan li { margin:8px 0; font-size:1.1em; color:#333; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:16px; }
+  .animal { background:#f4f1ff; border-radius:16px; padding:14px 10px; text-align:center; border:3px solid transparent; }
+  .animal .em { font-size:3em; }
+  .animal .en { font-size:1.3em; font-weight:bold; color:#4b3f9e; margin:6px 0 2px; }
+  .animal .ru { color:#777; font-size:1em; }
+  .sound { margin-top:6px; border:none; background:#ffd166; border-radius:10px; padding:6px 14px; font-size:1.1em; cursor:pointer; }
+  .sound:active { transform:scale(.95); }
+  .rule { background:#fff8e1; border-left:6px solid #ffb300; border-radius:10px; padding:14px 16px; margin:12px 0; font-size:1.15em; }
+  .ex { font-size:1.2em; margin:10px 0; }
+  .ex b { color:#4b3f9e; }
+  .opt { display:block; width:100%; margin:10px 0; padding:14px; font-size:1.2em; border:3px solid #d1c4f7; border-radius:14px; background:#fff; cursor:pointer; }
+  .opt:hover { border-color:#7c5cff; background:#f4f1ff; }
+  .opt.ok { border-color:#4caf50; background:#e8f5e9; }
+  .opt.bad { border-color:#e53935; background:#ffebee; }
+  .score { font-size:1.2em; color:#4b3f9e; font-weight:bold; margin:10px 0; }
+  .big { font-size:4em; text-align:center; margin:10px 0; }
+  .medal { font-size:5em; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН 1: ТИТУЛ -->
+<div class="screen active" id="s0">
+  <h1>🐾 English: Animals!</h1>
+  <div class="sub">Английский язык • 3 класс • 20 минут</div>
+  <div class="card">
+    <h2>📋 План урока</h2>
+    <ul class="plan">
+      <li>🐕 Учим 8 животных по-английски (со звуком 🔊)</li>
+      <li>🧠 Правило: «I have a...» — «У меня есть...»</li>
+      <li>🎮 Игра 1: найди перевод</li>
+      <li>🎮 Игра 2: услышь слово — найди зверя</li>
+      <li>🏆 Итоги и медаль</li>
+    </ul>
+    <div class="center" style="margin-top:20px">
+      <button class="btn" onclick="go(1)">Начать урок ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ЭКРАН 2: ЖИВОТНЫЕ -->
+<div class="screen" id="s1">
+  <div class="card">
+    <h2>🐈 Животные — слушай и повторяй</h2>
+    <p style="color:#555">Нажми 🔊 и повтори слово вслух. По два раза каждое!</p>
+    <div class="grid">
+      <div class="animal"><div class="em">🐱</div><div class="en">cat</div><div class="ru">кот</div><button class="sound" onclick="speak('cat')">🔊</button></div>
+      <div class="animal"><div class="em">🐶</div><div class="en">dog</div><div class="ru">собака</div><button class="sound" onclick="speak('dog')">🔊</button></div>
+      <div class="animal"><div class="em">🐘</div><div class="en">elephant</div><div class="ru">слон</div><button class="sound" onclick="speak('elephant')">🔊</button></div>
+      <div class="animal"><div class="em">🐵</div><div class="en">monkey</div><div class="ru">обезьяна</div><button class="sound" onclick="speak('monkey')">🔊</button></div>
+      <div class="animal"><div class="em">🐸</div><div class="en">frog</div><div class="ru">лягушка</div><button class="sound" onclick="speak('frog')">🔊</button></div>
+      <div class="animal"><div class="em">🦊</div><div class="en">fox</div><div class="ru">лиса</div><button class="sound" onclick="speak('fox')">🔊</button></div>
+      <div class="animal"><div class="em">🐰</div><div class="en">rabbit</div><div class="ru">кролик</div><button class="sound" onclick="speak('rabbit')">🔊</button></div>
+      <div class="animal"><div class="em">🐦</div><div class="en">bird</div><div class="ru">птица</div><button class="sound" onclick="speak('bird')">🔊</button></div>
+    </div>
+    <div class="center" style="margin-top:20px"><button class="btn blue" onclick="go(2)">Дальше: правило ▶</button></div>
+  </div>
+</div>
+
+<!-- ЭКРАН 3: ТЕОРИЯ -->
+<div class="screen" id="s2">
+  <div class="card">
+    <h2>🧠 Правило: I have a...</h2>
+    <div class="rule">📘 <b>I have a cat.</b> — «У меня есть кот».<br>
+    Говорим <b>I have</b> (ай хэв) + слово про кого или про что.</div>
+    <div class="ex">🐱 I have a <b>cat</b>. — У меня есть кот. <button class="sound" onclick="speak('I have a cat')">🔊</button></div>
+    <div class="ex">🐶 I have a <b>dog</b>. — У меня есть собака. <button class="sound" onclick="speak('I have a dog')">🔊</button></div>
+    <div class="ex">🐦 I have a <b>bird</b>. — У меня есть птица. <button class="sound" onclick="speak('I have a bird')">🔊</button></div>
+    <div class="rule">✨ Секрет: когда животных несколько, слово меняется — к нему добавляется <b>-s</b>:<br>
+    one cat → two <b>cats</b> • one dog → three <b>dogs</b></div>
+    <div class="center" style="margin-top:16px"><button class="btn blue" onclick="go(3)">Играть! 🎮</button></div>
+  </div>
+</div>
+
+<!-- ЭКРАН 4: ИГРА 1 -->
+<div class="screen" id="s3">
+  <div class="card center">
+    <h2>🎮 Игра 1: найди перевод</h2>
+    <div class="big" id="g1em">🐱</div>
+    <p>Как это слово по-английски?</p>
+    <div id="g1opts"></div>
+    <div class="score" id="g1score"></div>
+    <div class="center" style="margin-top:14px">
+      <button class="btn blue" id="g1next" style="display:none" onclick="g1next()">Дальше ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ЭКРАН 5: ИГРА 2 -->
+<div class="screen" id="s4">
+  <div class="card center">
+    <h2>🎮 Игра 2: услышь и найди</h2>
+    <p>Нажми 🔊, слушай и выбери этого зверя:</p>
+    <button class="sound" style="font-size:1.5em;padding:10px 26px" id="g2say" onclick="speak(g2word)">🔊 Послушать</button>
+    <div class="big" style="font-size:2.6em;margin-top:10px">❓ ❓ ❓ ❓</div>
+    <div id="g2opts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:10px"></div>
+    <div class="score" id="g2score"></div>
+    <div class="center" style="margin-top:14px">
+      <button class="btn blue" id="g2next" style="display:none" onclick="g2next()">Дальше ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ЭКРАН 6: ИТОГИ -->
+<div class="screen" id="s5">
+  <div class="card center">
+    <div class="medal" id="medal">🏆</div>
+    <h2 id="finalTitle">Поздравляем!</h2>
+    <p class="score" id="finalScore"></p>
+    <div class="rule" style="text-align:left">📖 <b>Домашнее задание:</b> расскажи родителям по-английски, какие у тебя есть животные или какие ты хочешь:<br><b>I have a cat. I have a dog.</b><br>И повтори все 8 слов с кнопками 🔊.</div>
+    <p style="margin-top:14px;font-size:1.3em">🐾 cat • dog • elephant • monkey • frog • fox • rabbit • bird 🐾</p>
+    <div class="center" style="margin-top:16px"><button class="btn" onclick="restart()">Пройти заново 🔄</button></div>
+  </div>
+</div>
+
+<script>
+var animals = [
+  {en:'cat', ru:'кот', em:'🐱'},
+  {en:'dog', ru:'собака', em:'🐶'},
+  {en:'elephant', ru:'слон', em:'🐘'},
+  {en:'monkey', ru:'обезьяна', em:'🐵'},
+  {en:'frog', ru:'лягушка', em:'🐸'},
+  {en:'fox', ru:'лиса', em:'🦊'},
+  {en:'rabbit', ru:'кролик', em:'🐰'},
+  {en:'bird', ru:'птица', em:'🐦'}
+];
+
+function go(n){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active'); window.scrollTo(0,0); }
+
+function speak(text){
+  try {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch(e) { alert('Звук: ' + text); }
+}
+
+function shuffle(a){ return a.slice().sort(function(){return Math.random()-0.5}); }
+
+/* ИГРА 1 */
+var g1q = shuffle(animals).slice(0,6), g1i = 0, g1sc = 0;
+function g1show(){
+  var a = g1q[g1i];
+  document.getElementById('g1em').textContent = a.em;
+  document.getElementById('g1score').textContent = 'Вопрос ' + (g1i+1) + ' из 6 • Баллы: ' + g1sc;
+  var opts = shuffle([a].concat(shuffle(animals.filter(x=>x!==a)).slice(0,2)));
+  var box = document.getElementById('g1opts'); box.innerHTML = '';
+  opts.forEach(function(o){
+    var b = document.createElement('button'); b.className = 'opt'; b.textContent = o.en;
+    b.onclick = function(){
+      if (b.dataset.done) return;
+      b.dataset.done = 1;
+      if (o.en === a.en){ b.classList.add('ok'); g1sc++; speak(a.en); }
+      else { b.classList.add('bad'); speak(a.en);
+        [].forEach.call(box.children, function(x){ if (x.textContent === a.en) x.classList.add('ok'); });
+      }
+      document.getElementById('g1score').textContent = 'Вопрос ' + (g1i+1) + ' из 6 • Баллы: ' + g1sc;
+      document.getElementById('g1next').style.display = 'inline-block';
+    };
+    box.appendChild(b);
+  });
+  document.getElementById('g1next').style.display = 'none';
+}
+function g1next(){ g1i++; if (g1i < g1q.length) g1show(); else { go(4); g2show(); } }
+g1show();
+
+/* ИГРА 2 */
+var g2q = shuffle(animals).slice(0,5), g2i = 0, g2sc = 0, g2word = '';
+function g2show(){
+  var a = g2q[g2i];
+  g2word = a.en;
+  document.getElementById('g2score').textContent = 'Вопрос ' + (g2i+1) + ' из 5 • Баллы: ' + g2sc;
+  var opts = shuffle([a].concat(shuffle(animals.filter(x=>x!==a)).slice(0,3)));
+  var box = document.getElementById('g2opts'); box.innerHTML = '';
+  opts.forEach(function(o){
+    var b = document.createElement('button'); b.className = 'opt'; b.innerHTML = '<span style="font-size:2.4em">' + o.em + '</span><br><span style="font-size:.85em;color:#777">' + o.ru + '</span>';
+    b.onclick = function(){
+      if (b.dataset.done) return;
+      b.dataset.done = 1;
+      if (o.en === a.en){ b.classList.add('ok'); g2sc++; } else { b.classList.add('bad'); }
+      document.getElementById('g2score').textContent = 'Вопрос ' + (g2i+1) + ' из 5 • Баллы: ' + g2sc;
+      document.getElementById('g2next').style.display = 'inline-block';
+    };
+    box.appendChild(b);
+  });
+  document.getElementById('g2next').style.display = 'none';
+}
+function g2next(){ g2i++; if (g2i < g2q.length) g2show(); else finish(); }
+
+/* ИТОГИ */
+function finish(){
+  go(5);
+  var total = g1sc + g2sc, max = g1q.length + g2q.length;
+  document.getElementById('finalScore').textContent = 'Твой результат: ' + total + ' из ' + max + ' баллов';
+  var m = document.getElementById('medal'), t = document.getElementById('finalTitle');
+  if (total >= max*0.9){ m.textContent='🏆'; t.textContent='Золотая медаль! Отлично!'; }
+  else if (total >= max*0.6){ m.textContent='🥈'; t.textContent='Серебряная медаль! Молодец!'; }
+  else { m.textContent='🥉'; t.textContent='Бронзовая медаль! Хорошее начало!'; }
+}
+function restart(){ g1i=0; g1sc=0; g2i=0; g2sc=0; g1show(); go(0); }
+</script>
+</body>
+</html>
