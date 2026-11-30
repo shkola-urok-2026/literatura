@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волейбол — интерактивный урок, 10 класс</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  body { background:linear-gradient(135deg,#0d2b52 0%,#14406e 55%,#1a5c9e 100%); min-height:100vh; color:#fff; padding:18px; }
+  .screen { max-width:820px; margin:0 auto 22px; background:rgba(255,255,255,.08); border-radius:18px; padding:26px 30px; box-shadow:0 8px 30px rgba(0,0,0,.35); display:none; animation:fade .4s; }
+  .screen.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+  h1 { font-size:1.7em; margin-bottom:6px; } h2 { font-size:1.35em; margin-bottom:14px; color:#ffd54a; }
+  h3 { color:#9fd8ff; margin:14px 0 6px; }
+  .ball { font-size:2.6em; text-align:center; margin-bottom:8px; }
+  .sub { color:#cfe3ff; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.95em; }
+  th,td { border:1px solid rgba(255,255,255,.25); padding:8px 10px; text-align:left; }
+  th { background:rgba(255,213,74,.18); color:#ffd54a; }
+  .btn { display:inline-block; background:linear-gradient(90deg,#ffb300,#ff8f00); color:#222; border:none; border-radius:12px; padding:12px 26px; font-size:1.05em; font-weight:bold; cursor:pointer; margin:8px 8px 0 0; box-shadow:0 4px 12px rgba(0,0,0,.3); transition:.2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.ghost { background:rgba(255,255,255,.15); color:#fff; }
+  .nav { text-align:center; margin-top:8px; }
+  .theory p { margin:8px 0; line-height:1.55; }
+  .fact { background:rgba(159,216,255,.15); border-left:4px solid #9fd8ff; padding:10px 14px; border-radius:8px; margin:10px 0; }
+  ul { margin:8px 0 8px 22px; line-height:1.6; }
+  .warm { display:flex; flex-direction:column; gap:12px; }
+  .warm-item { background:rgba(255,255,255,.1); border-radius:12px; padding:14px 16px; }
+  .warm-item b { color:#ffd54a; }
+  .timerbox { display:flex; align-items:center; gap:12px; margin-top:8px; }
+  .tval { font-size:1.6em; font-weight:bold; min-width:70px; color:#ffd54a; }
+  .qbox { background:rgba(255,255,255,.1); border-radius:14px; padding:16px; margin-bottom:14px; }
+  .opt { display:block; width:100%; text-align:left; background:rgba(255,255,255,.14); color:#fff; border:2px solid transparent; border-radius:10px; padding:11px 14px; margin:7px 0; cursor:pointer; font-size:.98em; transition:.15s; }
+  .opt:hover { background:rgba(255,255,255,.24); }
+  .opt.correct { border-color:#7bffa8; background:rgba(123,255,168,.22); }
+  .opt.wrong { border-color:#ff8a80; background:rgba(255,138,128,.2); }
+  .expl { font-size:.92em; color:#cfe3ff; margin-top:8px; display:none; }
+  .progress { height:8px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden; margin-bottom:14px; }
+  .progress div { height:100%; background:#ffd54a; width:0; transition:.4s; }
+  .zonegame { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .zonewords { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .wcard { background:#fff; color:#123; border-radius:9px; padding:8px 14px; cursor:grab; font-weight:600; user-select:none; font-size:.95em; }
+  .wcard.picked { outline:3px solid #ffd54a; }
+  .zdrop { min-height:120px; border:2px dashed rgba(255,255,255,.4); border-radius:12px; padding:10px; text-align:center; }
+  .zdrop h4 { color:#ffd54a; margin-bottom:6px; }
+  .zdrop .wcard { display:inline-block; margin:3px; }
+  .scoreline { font-size:1.15em; margin-top:10px; }
+  .medal { font-size:3em; text-align:center; }
+  .center { text-align:center; }
+  .duty { background:rgba(255,255,255,.1); border-radius:12px; padding:14px 16px; margin-top:14px; line-height:1.6; }
+  .pulse { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .pill { background:rgba(255,255,255,.14); border-radius:20px; padding:8px 16px; cursor:pointer; border:2px solid transparent; }
+  .pill.sel { border-color:#ffd54a; color:#ffd54a; }
+</style>
+</head>
+<body>
+
+<!-- ===== ЭКРАН 1: ТИТУЛ ===== -->
+<div class="screen active" id="scr0">
+  <div class="ball">🏐</div>
+  <h1>Волейбол: техника и правила</h1>
+  <p class="sub">Интерактивный урок физической культуры · 10 класс · 40 минут</p>
+  <div class="theory">
+    <div class="fact"><b>Цель урока:</b> закрепить технику передачи мяча сверху двумя руками и нижней прямой подачи, повторить правила игры.</div>
+    <h3>Что будет на уроке</h3>
+    <ul>
+      <li>📖 Теоретический блок: история, правила, площадка, команда</li>
+      <li>🔥 Разминка с таймером</li>
+      <li>🖐 Техника передачи и подачи</li>
+      <li>🧠 Викторина «Правила волейбола»</li>
+      <li>🧩 Игра «Техника или тактика?»</li>
+      <li>⚖️ Игра «Виртуальный судья»</li>
+      <li>🏆 Итоги, пульс и домашнее задание</li>
+    </ul>
+  </div>
+  <div class="nav"><button class="btn" onclick="go(1)">Начать урок ▶</button></div>
+</div>
+
+<!-- ===== ЭКРАН 2: ПЛАН УРОКА ===== -->
+<div class="screen" id="scr1">
+  <h2>📋 План урока (40 минут)</h2>
+  <table>
+    <tr><th>№</th><th>Этап</th><th>Время</th></tr>
+    <tr><td>1</td><td>Построение, задач урока, инструктаж по ТБ</td><td>3 мин</td></tr>
+    <tr><td>2</td><td>Теоретический блок: история и правила</td><td>6 мин</td></tr>
+    <tr><td>3</td><td>Разминка (ОРУ + специальные упражнения)</td><td>7 мин</td></tr>
+    <tr><td>4</td><td>Передача мяча сверху двумя руками в парах</td><td>9 мин</td></tr>
+    <tr><td>5</td><td>Нижняя прямая подача</td><td>8 мин</td></tr>
+    <tr><td>6</td><td>Учебная игра 3×3 с заданием</td><td>5 мин</td></tr>
+    <tr><td>7</td><td>Викторина и интерактивные задания</td><td>совмещено</td></tr>
+    <tr><td>8</td><td>Пульс, рефлексия, домашнее задание</td><td>2 мин</td></tr>
+  </table>
+  <div class="duty">⚠️ <b>Инструктаж по ТБ:</b> снять украшения и часы, проверить шнуровку кроссовок, соблюдать интервал при перемещениях, не выполнять броски через голову рядом с товарищем.</div>
+  <div class="nav"><button class="btn" onclick="go(2)">Дальше: теория 📖</button></div>
+</div>
+
+<!-- ===== ЭКРАН 3: ТЕОРИЯ ===== -->
+<div class="screen theory" id="scr2">
+  <h2>📖 Теория: всё о волейболе</h2>
+
+  <h3>1. История игры</h3>
+  <p>Волейбол придумал в <b>1895 году</b> американец <b>Уильям Морган</b> — преподаватель колледжа в городе Холиоке. Он назвал игру «мизонет» — «летающий мяч». В 1947 году создана Международная федерация волейбола (FIVB), с <b>1964 года</b> волейбол — олимпийский вид спорта. В нашей стране первый матч прошёл в 1925 году, а советская школа волейбола стала одной из сильнейших в мире: сборные СССР 12 раз выигрывали чемпионаты Европы и 6 раз — Олимпийские игры.</p>
+
+  <h3>2. Площадка и оборудование</h3>
+  <ul>
+    <li>Площадка: <b>18 × 9 м</b>, разделена сеткой на две половины.</li>
+    <li>Высота сетки: мужчины — <b>2,43 м</b>, женщины — <b>2,24 м</b>.</li>
+    <li>Мяч: окружность 65–67 см, вес 260–280 г.</li>
+    <li>Зона нападения — 3 м от сетки; в ней нельзя атаковать игрокам задней линии.</li>
+  </ul>
+
+  <h3>3. Команда и расстановка</h3>
+  <p>На площадке от каждой команды <b>6 игроков</b>: три игрока передней линии и три — задней. Расстановка меняется при переходе: когда команда отбирает подачу у соперника, игроки смещаются по кругу на одну позицию по часовой стрелке.</p>
+
+  <h3>4. Основные правила</h3>
+  <ul>
+    <li>Матч играется до победы в <b>трёх партиях</b> (из пяти), каждая партия — до <b>25 очков</b> с преимуществом минимум в 2 очка.</li>
+    <li>Мяч нельзя держать и бросать — каждый <b>приём (касание)</b> должен быть чётким; команда имеет право на <b>три касания</b>, после которых мяч должен перелететь через сетку.</li>
+    <li>Касание сетки игроком в момент игры — ошибка; заступ за среднюю линию — ошибка.</li>
+    <li>Игрок задней линии не может атаковать выше края сетки в зоне нападения.</li>
+    <li>Игрок <b>либеро</b> — защитник в отличной форме: играет только в приёме, не подаёт и не атакует, но может заменять любого игрока задней линии без права на замену.</li>
+  </ul>
+
+  <h3>5. Судейские жесты</h3>
+  <p>Судьи общаются руками: рука вверх — «подача», рука в сторону — «смена сторон», ладонь к сетке — «касание сетки», поднятые четыре пальца — «четыре касания». Знать жесты полезно: так проще понять решение арбитра в игре.</p>
+
+  <div class="fact">💡 <b>Запомни:</b> три касания на команду · партия до 25 очков · сетка 2,43 м · подача из-за задней линии.</div>
+  <div class="nav"><button class="btn" onclick="go(3)">Разминка 🔥</button></div>
+</div>
+
+<!-- ===== ЭКРАН 4: РАЗМИНКА ===== -->
+<div class="screen" id="scr3">
+  <h2>🔥 Разминка с таймером</h2>
+  <p class="sub">Пять упражнений по 40 секунд. Запускай таймер кнопкой — выполняй вместе с классом.</p>
+  <div class="warm">
+    <div class="warm-item"><b>1. Бег на месте с высоким подниманием бедра.</b> Спина прямая, темп средний.
+      <div class="timerbox"><span class="tval" id="t0">40</span><button class="btn ghost" onclick="timer(0)">Старт</button></div></div>
+    <div class="warm-item"><b>2. Вращения плечами и кистями.</b> Особенно важно перед передачами мяча!
+      <div class="timerbox"><span class="tval" id="t1">40</span><button class="btn ghost" onclick="timer(1)">Старт</button></div></div>
+    <div class="warm-item"><b>3. Полуприседания с выносом рук вперёд.</b> Ноги на ширине плеч, спина ровная.
+      <div class="timerbox"><span class="tval" id="t2">40</span><button class="btn ghost" onclick="timer(2)">Старт</button></div></div>
+    <div class="warm-item"><b>4. Выпады в стороны.</b> Плавно, без рывков — готовим колени к игре.
+      <div class="timerbox"><span class="tval" id="t3">40</span><button class="btn ghost" onclick="timer(3)">Старт</button></div></div>
+    <div class="warm-item"><b>5. Прыжки вверх из приседа.</b> Имитация блокирования — приземляйся на обе ноги.
+      <div class="timerbox"><span class="tval" id="t4">40</span><button class="btn ghost" onclick="timer(4)">Старт</button></div></div>
+  </div>
+  <div class="nav"><button class="btn" onclick="go(4)">Техника передачи 🖐</button></div>
+</div>
+
+<!-- ===== ЭКРАН 5: ТЕХНИКА ===== -->
+<div class="screen" id="scr4">
+  <h2>🖐 Техника: передача и подача</h2>
+
+  <h3>Передача мяча сверху двумя руками</h3>
+  <ul>
+    <li><b>Стойка:</b> ноги на ширине плеч, одна чуть вперёд, колени согнуты, вес на носках.</li>
+    <li><b>Руки:</b> кисти образуют «треугольник», указательные и большие пальцы рядом — получается «окно» для мяча.</li>
+    <li><b>Приём:</b> мяч касаемся подушечками пальцев над головой и чуть перед собой.</li>
+    <li><b>Передача:</b> разгибаем ноги и руки одновременно — мяч летит по высокой дуге.</li>
+    <li><b>Ошибки:</b> передача «от груди» локтями, приём мяча ладонями, слишком низкое положение рук.</li>
+  </ul>
+
+  <h3>Нижняя прямая подача</h3>
+  <ul>
+    <li><b>Стойка:</b> левая нога вперёд (для правши), мяч в левой руке на уровне пояса.</li>
+    <li><b>Подброс:</b> мяч подбросить невысоко — до 30–40 см.</li>
+    <li><b>Удар:</b> прямой рукой с замахом назад ударяем по нижней части мяча основанием ладони.</li>
+    <li><b>После удара:</b> рука вытягивается в сторону сетки, вес переносится на переднюю ногу.</li>
+    <li><b>Ошибки:</b> удар по верхней части мяча (улетит в сетку), заброс мяча слишком высоко, удар согнутой рукой.</li>
+  </ul>
+
+  <div class="fact">🎯 <b>Формула успешной подачи:</b> короткий подброс + прямая рука + удар по нижней части мяча = точная подача.</div>
+  <div class="nav"><button class="btn" onclick="go(5)">Викторина 🧠</button></div>
+</div>
+
+<!-- ===== ЭКРАН 6: ВИКТОРИНА ===== -->
+<div class="screen" id="scr5">
+  <h2>🧠 Викторина «Знаток правил»</h2>
+  <div class="progress"><div id="qbar"></div></div>
+  <div id="quiz"></div>
+</div>
+
+<!-- ===== ЭКРАН 7: ИГРА ЗОНЫ ===== -->
+<div class="screen" id="scr6">
+  <h2>🧩 Игра: «Техника или тактика?»</h2>
+  <p class="sub">Нажимай на карточку, затем выбери зону. Или перетаскивай карточку мышью/пальцем.</p>
+  <div class="zonewords" id="zwords"></div>
+  <div class="zonegame">
+    <div class="zdrop" id="ztech" ondragover="event.preventDefault()" ondrop="dropZone(event,'tech')"><h4>🛠 Техника</h4><span class="hint">как выполнять приём</span></div>
+    <div class="zdrop" id="ztact" ondragover="event.preventDefault()" ondrop="dropZone(event,'tact')"><h4>♟ Тактика</h4><span class="hint">как действовать в игре</span></div>
+  </div>
+  <div class="scoreline" id="zmsg"></div>
+  <div class="nav"><button class="btn" onclick="checkZones()">Проверить</button><button class="btn ghost" onclick="go(7)">Дальше: судья ⚖️</button></div>
+</div>
+
+<!-- ===== ЭКРАН 8: ВИРТУАЛЬНЫЙ СУДЬЯ ===== -->
+<div class="screen" id="scr7">
+  <h2>⚖️ Виртуальный судья</h2>
+  <p class="sub">Разбери игровую ситуацию: нарушили правила или игра продолжается? Опирайся на правила из теоретического блока.</p>
+  <div id="refquiz"></div>
+</div>
+
+<!-- ===== ЭКРАН 9: ИТОГИ ===== -->
+<div class="screen" id="scr8">
+  <h2>🏆 Итоги урока</h2>
+  <div class="center"><div class="medal" id="medal">🏐</div></div>
+  <div class="scoreline center" id="total"></div>
+
+  <h3>❤️ Самоконтроль: посчитай пульс за 10 секунд и умножь на 6</h3>
+  <p class="sub" style="margin-top:6px">Выбери свой результат:</p>
+  <div class="pulse" id="pulse"></div>
+  <div class="scoreline" id="pmsg" style="margin-top:10px"></div>
+
+  <div class="duty">
+    📚 <b>Домашнее задание:</b><br>
+    1. 30 передач мяча о стену (или имитация передачи без мяча — 3 подхода по 20 счётов).<br>
+    2. Имитация нижней подачи перед зеркалом — 10 раз, следи за прямой рукой.<br>
+    3. Повторить правила: партии, счёт, жесты судей — на следующем уроке спросим!
+  </div>
+  <div class="duty">
+    🗣 <b>Рефлексия — ответь себе:</b> что сегодня получилось лучше всего? Над каким элементом работать дальше — над передачей или подачей?
+  </div>
+  <div class="nav"><button class="btn" onclick="go(0)">Пройти урок ещё раз 🔄</button></div>
+</div>
+
+<script>
+// ---------- Навигация ----------
+function go(n){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr'+n).classList.add('active'); window.scrollTo(0,0); }
+
+// ---------- Таймеры разминки ----------
+let tstate={};
+function timer(i){ if(tstate[i])return; let v=40; tstate[i]=true;
+  const el=document.getElementById('t'+i); el.textContent=v;
+  const id=setInterval(()=>{ v--; el.textContent=v; if(v<=0){clearInterval(id); el.textContent='✓'; delete tstate[i];} },1000); }
+
+// ---------- Викторина ----------
+const quiz=[
+ {q:'Сколько касаний мяча может сделать команда, прежде чем мяч должен перелететь через сетку?',o:['Два','Три','Четыре','Сколько получится'],a:1,e:'Правильно: три касания (приём — передача — атака). Четвёртое касание — ошибка «четыре удара».'},
+ {q:'До скольких очков играется партия в волейболе?',o:['До 15','До 21','До 25','До 30'],a:2,e:'Партия идёт до 25 очков, но преимущество должно быть минимум в 2 очка.'},
+ {q:'Какова высота сетки для мужских команд?',o:['2,24 м','2,35 м','2,43 м','2,50 м'],a:2,e:'Мужская сетка — 2,43 м, женская — 2,24 м.'},
+ {q:'Сколько игроков одной команды находится на площадке во время розыгрыша?',o:['5','6','7','8'],a:1,e:'На площадке шесть игроков: три передней линии и три задней.'},
+ {q:'Кто такой либеро?',o:['Главный атакующий игрок','Игрок-защитник в отличительной форме','Судья-ассистент','Капитан команды'],a:1,e:'Либеро — защитник: играет только в приёме, не подаёт и не атакует.'},
+ {q:'В каком году волейбол стал олимпийским видом спорта?',o:['1947','1952','1964','1972'],a:2,e:'Волейбол включён в программу Олимпийских игр в 1964 году (Токио).'}
+];
+let qi=0,qcorrect=0;
+function renderQ(){
+  const box=document.getElementById('quiz');
+  if(qi>=quiz.length){
+    box.innerHTML='<div class="qbox center"><h3>Результат викторины: '+qcorrect+' из '+quiz.length+'</h3><p>'+(qcorrect>=5?'Отлично — правила ты знаешь! 👏':qcorrect>=3?'Хорошо, но правила стоит повторить. 📘':'Перечитай теоретический блок — и попробуй ещё раз!')+'</p></div>';
+    document.getElementById('qbar').style.width='100%';
+    box.innerHTML+='<div class="nav"><button class="btn" onclick="go(6)">Играть дальше 🧩</button></div>';
+    return;
+  }
+  document.getElementById('qbar').style.width=(qi/quiz.length*100)+'%';
+  const q=quiz[qi];
+  box.innerHTML='<div class="qbox"><p><b>Вопрос '+(qi+1)+' из '+quiz.length+'</b></p><p style="font-size:1.1em;margin:10px 0">'+q.q+'</p>'+
+    q.o.map((o,i)=>'<button class="opt" onclick="answer(this,'+i+')">'+o+'</button>').join('')+
+    '<p class="expl" id="ex"></p></div>';
+}
+function answer(btn,i){
+  const q=quiz[qi]; const opts=btn.parentElement.querySelectorAll('.opt');
+  opts.forEach(o=>o.disabled=true);
+  if(i===q.a){btn.classList.add('correct'); qcorrect++;}
+  else {btn.classList.add('wrong'); opts[q.a].classList.add('correct');}
+  const ex=document.getElementById('ex'); ex.textContent=q.e; ex.style.display='block';
+  setTimeout(()=>{qi++; renderQ();},2200);
+}
+renderQ();
+
+// ---------- Игра «Техника или тактика» ----------
+const zitems=[["Стойка игрока","tech"],["Верхняя передача","tech"],["Нижняя подача","tech"],["Блокирование","tech"],["Выбор позиции при приёме","tact"],["Обманный удар","tact"],["Связка с первой передачи","tact"],["Игра на опережение","tact"]];
+let zpicked=null;
+function initZones(){
+  const arr=[...zitems].sort(()=>Math.random()-.5);
+  const w=document.getElementById('zwords'); w.innerHTML='';
+  arr.forEach((it,idx)=>{
+    const d=document.createElement('div'); d.className='wcard'; d.textContent=it[0];
+    d.dataset.key=it[0]; d.draggable=true;
+    d.onclick=()=>{ document.querySelectorAll('.wcard').forEach(c=>c.classList.remove('picked')); d.classList.add('picked'); zpicked=d; };
+    d.ondragstart=e=>{ zpicked=d; };
+    w.appendChild(d);
+  });
+  ['ztech','ztact'].forEach(id=>{ const z=document.getElementById(id);
+    z.querySelectorAll('.wcard').forEach(c=>c.remove()); });
+  document.getElementById('zmsg').textContent='';
+}
+function dropZone(e,zone){ e.preventDefault(); if(zpicked) document.getElementById(zone==='tech'?'ztech':'ztact').appendChild(zpicked); zpicked=null; }
+document.addEventListener('click',e=>{
+  if(!zpicked||!e.target.classList.contains('zdrop'))return;
+  e.target.appendChild(zpicked); zpicked.classList.remove('picked'); zpicked=null;
+});
+function checkZones(){
+  let ok=0,total=zitems.length;
+  zitems.forEach(it=>{
+    const z1=document.getElementById('ztech').querySelector('[data-key="'+it[0]+'"]');
+    const z2=document.getElementById('ztact').querySelector('[data-key="'+it[0]+'"]');
+    const inRight=(it[1]==='tech'&&z1)||(it[1]==='tact'&&z2);
+    if(inRight)ok++;
+  });
+  document.getElementById('zmsg').textContent='Правильных карточек: '+ok+' из '+total+(ok===total?' — идеально! 🎉':' — посмотри теорию и попробуй ещё 🙂');
+  setTimeout(initZones,2500);
+}
+initZones();
+
+// ---------- Виртуальный судья ----------
+const refq=[
+ {q:'Игрок принял мяч, сделал передачу, но затем этот же игрок ещё раз коснулся мяча. Судья?',o:['Игра продолжается','Свисток: двойное касание'],a:1,e:'Двойное касание — ошибка: один игрок не имеет права касаться мяча дважды подряд (кроме блока).'},
+ {q:'При подаче мяч коснулся сетки и перелетел на сторону соперника.',o:['Свисток: ошибка подачи','Игра продолжается'],a:1,e:'Если мяч после касания сетки перелетел на сторону соперника — игра продолжается (правило «кле»).'},
+ {q:'Команда сделала приём, передачу и атаку — четыре касания, мяч ушёл за пределы площадки.',o:['Свисток: «четыре касания»','Очко команде, коснувшейся мяча 4 раза, — игра продолжалась'],a:0,e:'Четыре касания — прямая ошибка: очко получает команда соперника.'},
+ {q:'Игрок передней линии в зоне нападения атаковал мяч выше края сетки.',o:['Свисток: ошибка','Игра продолжается — это разрешено'],a:1,e:'Игрокам передней линии атаковать выше края сетки в зоне нападения разрешено — запрещено игрокам задней линии.'},
+ {q:'Либеро вышел на подачу вместо своего партнёра.',o:['Свисток: ошибка расстановки','Игра продолжается'],a:0,e:'Либеро не выполняет подачу — это ошибка, очко сопернику.'},
+ {q:'Игрок задней линии атаковал выше края сетки, находясь в зоне нападения.',o:['Свисток: ошибка','Игра продолжается'],a:0,e:'Игрок задней линии не может атаковать выше края сетки в зоне нападения — ошибка.'}
+];
+let ri=0,rc=0;
+function renderR(){
+  const box=document.getElementById('refquiz');
+  if(ri>=refq.length){
+    box.innerHTML='<div class="qbox center"><h3>Судейский свисток: '+rc+' из '+refq.length+' верных решений!</h3><p>'+(rc>=5?'Настоящий арбитр! 🏅':rc>=3?'Неплохо, но правила жестов повторим. 📘':'Перечитай раздел «Правила» — и снова в судьи!')+'</p></div>'+
+    '<div class="nav"><button class="btn" onclick="go(8)">К итогам 🏆</button></div>';
+    return;
+  }
+  const q=refq[ri];
+  box.innerHTML='<div class="qbox"><p><b>Ситуация '+(ri+1)+' из '+refq.length+'</b></p><p style="font-size:1.08em;margin:10px 0">'+q.q+'</p>'+
+    q.o.map((o,i)=>'<button class="opt" onclick="ranswer(this,'+i+')">'+o+'</button>').join('')+
+    '<p class="expl" id="rex"></p></div>';
+}
+function ranswer(btn,i){
+  const q=refq[ri]; const opts=btn.parentElement.querySelectorAll('.opt');
+  opts.forEach(o=>o.disabled=true);
+  if(i===q.a){btn.classList.add('correct'); rc++;}
+  else {btn.classList.add('wrong'); opts[q.a].classList.add('correct');}
+  const ex=document.getElementById('rex'); ex.textContent=q.e; ex.style.display='block';
+  setTimeout(()=>{ri++; renderR();},2200);
+}
+renderR();
+
+// ---------- Итоги: пульс ----------
+const pulse=document.getElementById('pulse');
+[10,12,14,16,18,20].forEach(v=>{
+  const p=document.createElement('span'); p.className='pill'; p.textContent=v+' уд. за 10 с';
+  p.onclick=()=>{
+    document.querySelectorAll('.pill').forEach(x=>x.classList.remove('sel')); p.classList.add('sel');
+    const bpm=v*6;
+    document.getElementById('pmsg').textContent='Ваш пульс: '+bpm+' уд/мин. '+
+      (bpm<90?'Пульс спокойный — разминку можно было чуть активнее 🙂':bpm<=150?'Отличная рабочая зона — нагрузка подобрана верно! 👍':'Пульс высокий — следи за дыханием и не пропускай разминку.');
+  };
+  pulse.appendChild(p);
+});
+
+// ---------- Медаль ----------
+function showMedal(){
+  const total=qcorrect+rc+zok; const max=quiz.length+refq.length+zitems.length;
+  let m,t;
+  if(total>=max-2){m='🏆'; t='Золотая медаль урока! Превосходный результат!';}
+  else if(total>=max*0.7){m='🥇'; t='Первая медаль! Отличная работа!';}
+  else if(total>=max*0.45){m='🥈'; t='Серебряная медаль — хорошо!';}
+  else {m='🥉'; t='Бронзовая медаль — есть куда расти!';}
+  document.getElementById('medal').textContent=m;
+  document.getElementById('total').textContent=t+' Баллы: '+total+' из '+max;
+}
+let zok=0; // обновляется при проверке зон
+const _checkZ=checkZones; checkZones=function(){ zok=0; zitems.forEach(it=>{
+    const z1=document.getElementById('ztech').querySelector('[data-key="'+it[0]+'"]');
+    const z2=document.getElementById('ztact').querySelector('[data-key="'+it[0]+'"]');
+    if((it[1]==='tech'&&z1)||(it[1]==='tact'&&z2))zok++;});
+  document.getElementById('zmsg').textContent='Правильных карточек: '+zok+' из '+zitems.length+(zok===zitems.length?' — идеально! 🎉':' — посмотри теорию и попробуй ещё 🙂');
+  setTimeout(initZones,2500); };
+const origGo=go; go=function(n){ if(n===8)showMedal(); origGo(n); };
+</script>
+</body>
+</html>
